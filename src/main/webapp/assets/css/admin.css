@@ -1,0 +1,215 @@
+/* 
+=============================================================
+WINMART ADMIN DASHBOARD STYLES
+=============================================================
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --admin-primary: #e11b1e;
+    --admin-dark: #1e1e2f;
+    --admin-darker: #151521;
+    --admin-sidebar-text: #8b8b9e;
+    --admin-sidebar-hover: #ffffff;
+    --admin-bg: #f5f6fa;
+    --admin-card-bg: #ffffff;
+    --admin-border: #edf0f5;
+    
+    --transition-fast: 0.2s ease;
+    --shadow-soft: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+body { 
+    background-color: var(--admin-bg); 
+    font-family: 'Inter', sans-serif; 
+    color: #333;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================
+   SIDEBAR
+   ========================================================== */
+.sidebar { 
+    min-height: 100vh; 
+    background: var(--admin-dark); 
+    color: #fff; 
+    position: fixed; 
+    width: 280px; 
+    top: 0; 
+    left: 0; 
+    z-index: 100; 
+    padding-top: 20px; 
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    transition: var(--transition-fast);
+}
+
+.sidebar .brand-area {
+    padding: 0 25px 30px 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 20px;
+}
+
+.sidebar a { 
+    color: var(--admin-sidebar-text); 
+    text-decoration: none; 
+    padding: 14px 25px; 
+    display: flex; 
+    align-items: center;
+    transition: var(--transition-fast); 
+    font-size: 15px; 
+    font-weight: 500;
+    border-left: 4px solid transparent; 
+    margin: 4px 0;
+}
+
+.sidebar a i { 
+    width: 30px; 
+    font-size: 18px;
+    transition: var(--transition-fast);
+}
+
+.sidebar a:hover, .sidebar a.active { 
+    color: var(--admin-sidebar-hover); 
+    background: linear-gradient(90deg, rgba(225, 27, 30, 0.1) 0%, transparent 100%); 
+    border-left-color: var(--admin-primary); 
+}
+
+.sidebar a:hover i, .sidebar a.active i {
+    color: var(--admin-primary);
+}
+
+/* ==========================================================
+   TOP NAVBAR
+   ========================================================== */
+.top-navbar { 
+    margin-left: 280px; 
+    background: var(--admin-card-bg); 
+    height: 70px; 
+    position: fixed; 
+    top: 0; 
+    right: 0; 
+    left: 280px; 
+    z-index: 99; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 0 30px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+.top-navbar .brand-header { 
+    font-weight: 700; 
+    color: #444; 
+    letter-spacing: 0.5px; 
+}
+
+.main-content { 
+    margin-left: 280px; 
+    padding: 30px; 
+    margin-top: 70px;
+}
+
+/* ==========================================================
+   STAT CARDS
+   ========================================================== */
+.stat-card { 
+    border: none; 
+    border-radius: 16px; 
+    box-shadow: var(--shadow-soft); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+    padding: 24px;
+}
+
+.stat-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 4px; height: 100%;
+}
+
+.stat-card.border-danger::before { background: #e11b1e; }
+.stat-card.border-primary::before { background: #4e73df; }
+.stat-card.border-warning::before { background: #f6c23e; }
+.stat-card.border-success::before { background: #1cc88a; }
+
+.stat-icon { 
+    width: 56px; 
+    height: 56px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: 12px; 
+    font-size: 24px; 
+    color: white; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.stat-icon.bg-danger { background: linear-gradient(135deg, #ff474a, #e11b1e) !important; }
+.stat-icon.bg-primary { background: linear-gradient(135deg, #6ba2ff, #4e73df) !important; }
+.stat-icon.bg-warning { background: linear-gradient(135deg, #ffd363, #f6c23e) !important; }
+.stat-icon.bg-success { background: linear-gradient(135deg, #3ce4a5, #1cc88a) !important; }
+
+/* ==========================================================
+   CONTENT CARD & TABLES
+   ========================================================== */
+.content-card { 
+    background: white; 
+    border-radius: 16px; 
+    box-shadow: var(--shadow-soft); 
+    padding: 25px; 
+    margin-top: 25px; 
+    border: 1px solid var(--admin-border);
+}
+
+.table {
+    margin-top: 15px;
+}
+
+.table > :not(caption) > * > * {
+    padding: 15px 12px;
+    border-bottom-color: var(--admin-border);
+}
+
+.table-hover tbody tr {
+    transition: var(--transition-fast);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(225, 27, 30, 0.03);
+}
+
+.table-dark {
+    background-color: var(--admin-dark);
+    color: white;
+}
+
+.table-dark th {
+    border-color: rgba(255,255,255,0.1);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.action-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: var(--transition-fast);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+}
